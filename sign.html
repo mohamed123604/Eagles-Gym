@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eagles Gym – Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { gold:'#FFD700','gold-dark':'#C9A800' },
+          fontFamily: { display:['Bebas Neue','sans-serif'], body:['Barlow','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <style>
+    .nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#FFD700;transition:width .3s}.nav-link:hover::after{width:100%}
+    .gold-btn{background:linear-gradient(135deg,#FFD700,#C9A800);transition:all .3s;box-shadow:0 4px 20px rgba(255,215,0,.3)}.gold-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,.5)}
+    .glass{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15)}
+    .input-field{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);transition:all .3s}
+    .input-field:focus{outline:none;border-color:#FFD700;background:rgba(255,215,0,0.08);box-shadow:0 0 0 3px rgba(255,215,0,0.15)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .anim-1{animation:fadeUp .6s ease both}
+    .bg-signup{background-image:url('login-signup.jpg');background-size:cover;background-position:center}
+    .strength-bar{height:4px;border-radius:2px;transition:all .4s}
+    .field-error{display:none;color:#f87171;font-size:.75rem;margin-top:4px}
+  </style>
+</head>
+<body class="bg-black font-body text-white">
+
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="home.html" class="font-display text-3xl text-gold tracking-widest">EAGLES</a>
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="home.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Home</a></li>
+        <li><a href="pack.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Packages</a></li>
+        <li><a href="store.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Store</a></li>
+        <li><a href="bmi.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">BMI</a></li>
+        <li><a href="contact.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Contact</a></li>
+      </ul>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-semibold text-white/80 hover:text-gold transition-colors uppercase tracking-wider">Log In</a>
+        <a href="sign.html" class="gold-btn text-black text-sm font-bold uppercase tracking-wider px-5 py-2 rounded-full">Sign Up</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white text-3xl"><i class='bx bx-menu'></i></button>
+    </div>
+    <div id="mobileMenu" class="hidden flex-col md:hidden bg-black/95 border-t border-white/10 px-6 py-4 gap-4">
+      <a href="home.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Home</a>
+      <a href="pack.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Packages</a>
+      <a href="store.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Store</a>
+      <a href="bmi.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">BMI</a>
+      <a href="contact.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Contact</a>
+    </div>
+  </nav>
+
+  <main class="bg-signup min-h-screen flex items-center justify-center px-4 pt-24 pb-10 relative">
+    <div class="absolute inset-0 bg-black/70"></div>
+    <div class="relative z-10 w-full max-w-md anim-1">
+      <div class="glass rounded-3xl p-8 md:p-10">
+        <div class="text-center mb-8">
+          <span class="font-display text-2xl text-gold tracking-widest block mb-2">EAGLES GYM</span>
+          <h1 class="font-display text-5xl text-white">CREATE ACCOUNT</h1>
+          <p class="text-white/50 text-sm mt-2">Start your transformation today</p>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <!-- Username -->
+          <div class="relative mb-4">
+            <i class='bx bxs-user absolute left-4 top-1/2 -translate-y-1/2 text-white/40 text-xl'></i>
+            <input id="signUsername" type="text" placeholder="Username" required
+              class="input-field w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-white/40 font-medium"/>
+            <p id="errUsername" class="field-error">Username must be at least 3 characters.</p>
+          </div>
+          <!-- Email -->
+          <div class="relative mb-4">
+            <i class='bx bxs-envelope absolute left-4 top-1/2 -translate-y-1/2 text-white/40 text-xl'></i>
+            <input id="signEmail" type="email" placeholder="Email address" required
+              class="input-field w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-white/40 font-medium"/>
+            <p id="errEmail" class="field-error">Please enter a valid email.</p>
+          </div>
+          <!-- Password -->
+          <div class="relative mb-1">
+            <i class='bx bxs-lock-alt absolute left-4 top-1/2 -translate-y-1/2 text-white/40 text-xl'></i>
+            <input id="signPass" type="password" placeholder="Password" required
+              class="input-field w-full pl-12 pr-12 py-4 rounded-xl text-white placeholder-white/40 font-medium"/>
+            <i id="togglePass" class='bx bx-hide absolute right-4 top-1/2 -translate-y-1/2 text-white/40 text-xl cursor-pointer hover:text-gold transition-colors'></i>
+          </div>
+          <!-- Strength bar -->
+          <div class="flex gap-1 mb-1 mt-2">
+            <div id="s1" class="strength-bar flex-1 bg-white/10"></div>
+            <div id="s2" class="strength-bar flex-1 bg-white/10"></div>
+            <div id="s3" class="strength-bar flex-1 bg-white/10"></div>
+            <div id="s4" class="strength-bar flex-1 bg-white/10"></div>
+          </div>
+          <p id="strengthLabel" class="text-xs text-white/30 mb-4">Password strength</p>
+          <p id="errPass" class="field-error">Password must be at least 6 characters.</p>
+
+          <!-- Terms -->
+          <label class="flex items-start gap-3 text-white/60 text-sm cursor-pointer mb-6 mt-2">
+            <input id="termsCheck" type="checkbox" class="accent-gold w-4 h-4 mt-0.5 flex-shrink-0"/>
+            I agree to the <a href="#" class="text-gold hover:underline mx-1">Terms of Service</a> and <a href="#" class="text-gold hover:underline">Privacy Policy</a>
+          </label>
+
+          <button type="submit" class="gold-btn w-full text-black font-bold uppercase tracking-widest py-4 rounded-xl text-base">
+            Create Account
+          </button>
+        </form>
+
+        <p class="text-center text-white/50 text-sm mt-6">
+          Already have an account?
+          <a href="login.html" class="text-gold font-semibold hover:underline ml-1">Log In</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click',()=>{const m=document.getElementById('mobileMenu');m.classList.toggle('hidden');m.classList.toggle('flex');});
+    // Show/hide password
+    document.getElementById('togglePass').addEventListener('click',()=>{
+      const inp=document.getElementById('signPass');
+      const icon=document.getElementById('togglePass');
+      inp.type=inp.type==='password'?'text':'password';
+      icon.classList.toggle('bx-hide'); icon.classList.toggle('bx-show'); icon.classList.toggle('text-gold');
+    });
+    // Password strength
+    document.getElementById('signPass').addEventListener('input', function(){
+      const v=this.value; let score=0;
+      if(v.length>=6) score++;
+      if(v.length>=10) score++;
+      if(/[A-Z]/.test(v)&&/[0-9]/.test(v)) score++;
+      if(/[^A-Za-z0-9]/.test(v)) score++;
+      const colors=['#ef4444','#f97316','#eab308','#22c55e'];
+      const labels=['Weak','Fair','Good','Strong'];
+      const bars=['s1','s2','s3','s4'];
+      bars.forEach((id,i)=>{
+        document.getElementById(id).style.backgroundColor = i<score ? colors[score-1] : 'rgba(255,255,255,0.1)';
+      });
+      document.getElementById('strengthLabel').textContent = v.length>0 ? labels[score-1]||'Weak' : 'Password strength';
+      document.getElementById('strengthLabel').style.color = v.length>0 ? colors[score-1] : 'rgba(255,255,255,0.3)';
+    });
+    // Validation
+    document.getElementById('signupForm').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      let valid=true;
+      const username=document.getElementById('signUsername').value.trim();
+      const email=document.getElementById('signEmail').value.trim();
+      const pass=document.getElementById('signPass').value;
+      const terms=document.getElementById('termsCheck').checked;
+      const show=(id,show)=>{ document.getElementById(id).style.display=show?'block':'none'; };
+      show('errUsername', username.length<3); if(username.length<3) valid=false;
+      show('errEmail', !/\S+@\S+\.\S+/.test(email)); if(!/\S+@\S+\.\S+/.test(email)) valid=false;
+      show('errPass', pass.length<6); if(pass.length<6) valid=false;
+      if(!terms){ alert('Please accept the terms.'); valid=false; }
+      if(valid) alert('Account created! Welcome to Eagles Gym, ' + username + '!');
+    });
+  </script>
+</body>
+</html>

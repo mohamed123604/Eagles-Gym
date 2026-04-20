@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eagles Gym – Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { gold: '#FFD700', 'gold-dark': '#C9A800' },
+          fontFamily: { display: ['Bebas Neue','sans-serif'], body: ['Barlow','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <style>
+    html { scroll-behavior: smooth; }
+    .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:#FFD700; transition:width .3s; }
+    .nav-link:hover::after { width:100%; }
+    .nav-link { position:relative; }
+    .gold-btn { background:linear-gradient(135deg,#FFD700,#C9A800); transition:all .3s; box-shadow:0 4px 20px rgba(255,215,0,.3); }
+    .gold-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(255,215,0,.5); }
+    .glass { background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.15); }
+    .input-field { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); transition:all .3s; }
+    .input-field:focus { outline:none; border-color:#FFD700; background:rgba(255,215,0,0.08); box-shadow:0 0 0 3px rgba(255,215,0,0.15); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    .anim-1{animation:fadeUp .6s ease both}
+    .anim-2{animation:fadeUp .6s .15s ease both}
+    .bg-login { background-image: url('login-signup.jpg'); background-size:cover; background-position:center; }
+    .show-pass { cursor:pointer; }
+    .err-msg { display:none; }
+  </style>
+</head>
+<body class="bg-black font-body text-white">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="home.html" class="font-display text-3xl text-gold tracking-widest">EAGLES</a>
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="home.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Home</a></li>
+        <li><a href="pack.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Packages</a></li>
+        <li><a href="store.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Store</a></li>
+        <li><a href="bmi.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">BMI</a></li>
+        <li><a href="contact.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Contact</a></li>
+      </ul>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-bold text-gold uppercase tracking-wider">Log In</a>
+        <a href="sign.html" class="gold-btn text-black text-sm font-bold uppercase tracking-wider px-5 py-2 rounded-full">Sign Up</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white text-3xl"><i class='bx bx-menu'></i></button>
+    </div>
+    <div id="mobileMenu" class="hidden flex-col md:hidden bg-black/95 border-t border-white/10 px-6 py-4 gap-4">
+      <a href="home.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold transition-colors">Home</a>
+      <a href="pack.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold transition-colors">Packages</a>
+      <a href="store.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold transition-colors">Store</a>
+      <a href="bmi.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold transition-colors">BMI</a>
+      <a href="contact.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold transition-colors">Contact</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="bg-login min-h-screen flex items-center justify-center px-4 pt-20 pb-10 relative">
+    <div class="absolute inset-0 bg-black/70"></div>
+    <div class="relative z-10 w-full max-w-md anim-1">
+      <div class="glass rounded-3xl p-8 md:p-10">
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <span class="font-display text-2xl text-gold tracking-widest block mb-2">EAGLES GYM</span>
+          <h1 class="font-display text-5xl text-white">WELCOME BACK</h1>
+          <p class="text-white/50 text-sm mt-2">Sign in to your account</p>
+        </div>
+
+        <!-- Error message -->
+        <div id="errMsg" class="err-msg bg-red-500/20 border border-red-500/50 text-red-400 text-sm rounded-xl px-4 py-3 mb-5">
+          Invalid email or password. Please try again.
+        </div>
+
+        <form id="loginForm" novalidate>
+          <!-- Email -->
+          <div class="relative mb-5">
+            <i class='bx bxs-envelope absolute left-4 top-1/2 -translate-y-1/2 text-white/40 text-xl'></i>
+            <input id="loginEmail" type="email" placeholder="Email address" required
+              class="input-field w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-white/40 font-medium"/>
+          </div>
+          <!-- Password -->
+          <div class="relative mb-2">
+            <i class='bx bxs-lock-alt absolute left-4 top-1/2 -translate-y-1/2 text-white/40 text-xl'></i>
+            <input id="loginPass" type="password" placeholder="Password" required
+              class="input-field w-full pl-12 pr-12 py-4 rounded-xl text-white placeholder-white/40 font-medium"/>
+            <i id="togglePass" class='bx bx-hide show-pass absolute right-4 top-1/2 -translate-y-1/2 text-white/40 text-xl hover:text-gold transition-colors'></i>
+          </div>
+          <!-- Remember / Forgot -->
+          <div class="flex items-center justify-between mb-8 mt-4">
+            <label class="flex items-center gap-2 text-white/60 text-sm cursor-pointer">
+              <input type="checkbox" class="accent-gold w-4 h-4"/> Remember me
+            </label>
+            <a href="#" class="text-gold text-sm font-medium hover:underline">Forgot password?</a>
+          </div>
+          <!-- Submit -->
+          <button type="submit" class="gold-btn w-full text-black font-bold uppercase tracking-widest py-4 rounded-xl text-base">
+            Log In
+          </button>
+        </form>
+
+        <p class="text-center text-white/50 text-sm mt-6">
+          Don't have an account?
+          <a href="sign.html" class="text-gold font-semibold hover:underline ml-1">Sign Up</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Mobile menu
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      const m = document.getElementById('mobileMenu');
+      m.classList.toggle('hidden'); m.classList.toggle('flex');
+    });
+    // Show/hide password
+    document.getElementById('togglePass').addEventListener('click', () => {
+      const inp = document.getElementById('loginPass');
+      const icon = document.getElementById('togglePass');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.classList.replace('bx-hide', 'bx-show');
+        icon.classList.add('text-gold');
+      } else {
+        inp.type = 'password';
+        icon.classList.replace('bx-show', 'bx-hide');
+        icon.classList.remove('text-gold');
+      }
+    });
+    // Form validation
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass  = document.getElementById('loginPass').value.trim();
+      const err   = document.getElementById('errMsg');
+      if (!email || !pass || pass.length < 6) {
+        err.style.display = 'block';
+        setTimeout(() => err.style.display = 'none', 3500);
+      } else {
+        // Success — in a real app this would call an API
+        alert('Login successful! Welcome back to Eagles.');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eagles Gym – Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#FFD700',
+            'gold-dark': '#C9A800',
+            'gold-light': '#FFE44D',
+          },
+          fontFamily: {
+            display: ['Bebas Neue', 'sans-serif'],
+            body: ['Barlow', 'sans-serif'],
+          },
+          backgroundImage: {
+            'hero': "url('pexels-li-sun-2294400.jpg')",
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <style>
+    html { scroll-behavior: smooth; }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: #FFD700;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .anim-1 { animation: fadeUp 0.7s ease both; }
+    .anim-2 { animation: fadeUp 0.7s 0.2s ease both; }
+    .anim-3 { animation: fadeUp 0.7s 0.4s ease both; }
+    .anim-4 { animation: fadeUp 0.7s 0.6s ease both; }
+    .gold-btn {
+      background: linear-gradient(135deg, #FFD700, #C9A800);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(255,215,0,0.3);
+    }
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,215,0,0.5);
+      background: linear-gradient(135deg, #FFE44D, #FFD700);
+    }
+    .stat-card:hover { transform: translateY(-4px); }
+    .menu-open { display: flex !important; }
+  </style>
+</head>
+<body class="bg-black font-body text-white">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="home.html" class="flex items-center gap-2">
+        <span class="font-display text-3xl text-gold tracking-widest">EAGLES</span>
+      </a>
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="home.html" class="nav-link text-white font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Home</a></li>
+        <li><a href="pack.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Packages</a></li>
+        <li><a href="store.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Store</a></li>
+        <li><a href="bmi.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">BMI</a></li>
+        <li><a href="contact.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Contact</a></li>
+      </ul>
+      <!-- Auth Buttons -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-semibold text-white/80 hover:text-gold transition-colors uppercase tracking-wider">Log In</a>
+        <a href="sign.html" class="gold-btn text-black text-sm font-bold uppercase tracking-wider px-5 py-2 rounded-full">Sign Up</a>
+      </div>
+      <!-- Hamburger -->
+      <button id="menuBtn" class="md:hidden text-white text-3xl"><i class='bx bx-menu'></i></button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden flex-col md:hidden bg-black/95 border-t border-white/10 px-6 py-4 gap-4">
+      <a href="home.html" class="text-white font-semibold uppercase tracking-wider hover:text-gold transition-colors">Home</a>
+      <a href="pack.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold transition-colors">Packages</a>
+      <a href="store.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold transition-colors">Store</a>
+      <a href="bmi.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold transition-colors">BMI</a>
+      <a href="contact.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold transition-colors">Contact</a>
+      <div class="flex gap-3 pt-2">
+        <a href="login.html" class="flex-1 text-center border border-gold text-gold font-bold uppercase tracking-wider py-2 rounded-full text-sm hover:bg-gold hover:text-black transition-all">Log In</a>
+        <a href="sign.html" class="flex-1 text-center gold-btn text-black font-bold uppercase tracking-wider py-2 rounded-full text-sm">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative min-h-screen flex items-center bg-hero bg-cover bg-center">
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16">
+      <div class="max-w-2xl">
+        <p class="anim-1 text-gold font-semibold uppercase tracking-[0.3em] text-sm mb-4">Welcome to Eagles Gym</p>
+        <h1 class="anim-2 font-display text-7xl md:text-9xl leading-none text-white mb-4">
+          GET FIT.<br/>
+          <span class="text-gold">GET STRONG.</span><br/>
+          GET MOTIVATED.
+        </h1>
+        <p class="anim-3 text-white/70 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-lg">
+          Your transformation starts today. Join Egypt's premier fitness community and unlock your full potential.
+        </p>
+        <div class="anim-4 flex flex-wrap gap-4">
+          <a href="sign.html" class="gold-btn text-black font-bold uppercase tracking-widest px-10 py-4 rounded-full text-base">
+            Join Us Now
+          </a>
+          <a href="pack.html" class="border-2 border-white/40 text-white font-bold uppercase tracking-widest px-10 py-4 rounded-full text-base hover:border-gold hover:text-gold transition-all duration-300">
+            View Packages
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="bg-gold py-6">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div><p class="font-display text-4xl text-black">500+</p><p class="text-black/70 font-semibold text-sm uppercase tracking-wider">Members</p></div>
+      <div><p class="font-display text-4xl text-black">10+</p><p class="text-black/70 font-semibold text-sm uppercase tracking-wider">Expert Coaches</p></div>
+      <div><p class="font-display text-4xl text-black">9</p><p class="text-black/70 font-semibold text-sm uppercase tracking-wider">Years Active</p></div>
+      <div><p class="font-display text-4xl text-black">3</p><p class="text-black/70 font-semibold text-sm uppercase tracking-wider">Packages</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="bg-black py-24 px-6">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="text-gold font-semibold uppercase tracking-[0.3em] text-sm mb-4">Our Story</p>
+        <h2 class="font-display text-6xl md:text-7xl text-white leading-none mb-8">ABOUT <span class="text-gold">EAGLES</span></h2>
+        <p class="text-white/60 text-lg leading-relaxed mb-6">
+          In 2015, we started Eagles Fitness Club with one mission — to build a place where anyone can get fit, have fun, and meet new people. Whether you want to join a group class, work with a personal trainer, or use our state-of-the-art equipment, you'll find everything you need here.
+        </p>
+        <p class="text-white/60 text-lg leading-relaxed mb-10">
+          Our friendly and supportive atmosphere means everyone is welcome — from beginners to elite athletes. Don't wait. Join Eagles today and discover the benefits of a healthy, active lifestyle.
+        </p>
+        <a href="pack.html" class="gold-btn text-black font-bold uppercase tracking-widest px-8 py-3 rounded-full inline-block">Take a Tour</a>
+      </div>
+      <!-- Feature cards -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="stat-card bg-zinc-900 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:border-gold/50">
+          <i class='bx bx-dumbbell text-gold text-4xl mb-3'></i>
+          <h3 class="font-display text-2xl text-white mb-1">Equipment</h3>
+          <p class="text-white/50 text-sm">State-of-the-art machines & free weights</p>
+        </div>
+        <div class="stat-card bg-zinc-900 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:border-gold/50 mt-6">
+          <i class='bx bx-user-check text-gold text-4xl mb-3'></i>
+          <h3 class="font-display text-2xl text-white mb-1">Coaching</h3>
+          <p class="text-white/50 text-sm">Expert personal trainers for every goal</p>
+        </div>
+        <div class="stat-card bg-zinc-900 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:border-gold/50">
+          <i class='bx bx-heart text-gold text-4xl mb-3'></i>
+          <h3 class="font-display text-2xl text-white mb-1">Community</h3>
+          <p class="text-white/50 text-sm">Supportive, welcoming atmosphere</p>
+        </div>
+        <div class="stat-card bg-zinc-900 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:border-gold/50 mt-6">
+          <i class='bx bx-trophy text-gold text-4xl mb-3'></i>
+          <h3 class="font-display text-2xl text-white mb-1">Results</h3>
+          <p class="text-white/50 text-sm">Proven programs that deliver real change</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="bg-gradient-to-r from-gold-dark via-gold to-gold-light py-16 px-6 text-center">
+    <h2 class="font-display text-5xl md:text-6xl text-black mb-4">READY TO START YOUR JOURNEY?</h2>
+    <p class="text-black/70 text-lg font-medium mb-8">Choose a package and transform your life today.</p>
+    <a href="pack.html" class="inline-block bg-black text-gold font-bold uppercase tracking-widest px-12 py-4 rounded-full text-base hover:bg-zinc-900 transition-colors">
+      See Packages
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-zinc-950 border-t border-white/10 py-10 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-display text-2xl text-gold tracking-widest">EAGLES GYM</span>
+      <p class="text-white/30 text-sm">© 2024 Eagles Gym. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="contact.html" class="text-white/40 hover:text-gold transition-colors text-sm uppercase tracking-wider">Contact</a>
+        <a href="pack.html" class="text-white/40 hover:text-gold transition-colors text-sm uppercase tracking-wider">Packages</a>
+        <a href="store.html" class="text-white/40 hover:text-gold transition-colors text-sm uppercase tracking-wider">Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+      menu.classList.toggle('flex');
+    });
+  </script>
+</body>
+</html>

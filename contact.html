@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eagles Gym – Contact Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { gold:'#FFD700','gold-dark':'#C9A800' },
+          fontFamily: { display:['Bebas Neue','sans-serif'], body:['Barlow','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <style>
+    .nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#FFD700;transition:width .3s}.nav-link:hover::after{width:100%}
+    .gold-btn{background:linear-gradient(135deg,#FFD700,#C9A800);transition:all .3s;box-shadow:0 4px 20px rgba(255,215,0,.3)}.gold-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,.5)}
+    .glass{background:rgba(255,255,255,0.04);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08)}
+    .input-field{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);transition:all .3s;resize:none}
+    .input-field:focus{outline:none;border-color:#FFD700;background:rgba(255,215,0,0.05);box-shadow:0 0 0 3px rgba(255,215,0,0.1)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .anim-1{animation:fadeUp .6s ease both}.anim-2{animation:fadeUp .6s .2s ease both}
+    .info-card{transition:all .3s}.info-card:hover{border-color:rgba(255,215,0,0.4);transform:translateY(-3px)}
+    .char-count{transition:color .3s}
+  </style>
+</head>
+<body class="bg-black font-body text-white">
+
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="home.html" class="font-display text-3xl text-gold tracking-widest">EAGLES</a>
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="home.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Home</a></li>
+        <li><a href="pack.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Packages</a></li>
+        <li><a href="store.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Store</a></li>
+        <li><a href="bmi.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">BMI</a></li>
+        <li><a href="contact.html" class="nav-link text-white font-semibold text-sm uppercase tracking-wider text-gold">Contact</a></li>
+      </ul>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-semibold text-white/80 hover:text-gold transition-colors uppercase tracking-wider">Log In</a>
+        <a href="sign.html" class="gold-btn text-black text-sm font-bold uppercase tracking-wider px-5 py-2 rounded-full">Sign Up</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white text-3xl"><i class='bx bx-menu'></i></button>
+    </div>
+    <div id="mobileMenu" class="hidden flex-col md:hidden bg-black/95 border-t border-white/10 px-6 py-4 gap-4">
+      <a href="home.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Home</a>
+      <a href="pack.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Packages</a>
+      <a href="store.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Store</a>
+      <a href="bmi.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">BMI</a>
+      <a href="contact.html" class="text-gold font-semibold uppercase tracking-wider">Contact</a>
+    </div>
+  </nav>
+
+  <main class="pt-28 pb-20 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Header -->
+      <div class="text-center mb-16 anim-1">
+        <p class="text-gold font-semibold uppercase tracking-[0.3em] text-sm mb-4">Get In Touch</p>
+        <h1 class="font-display text-7xl md:text-8xl text-white mb-6">CONTACT <span class="text-gold">US</span></h1>
+        <p class="text-white/50 text-lg max-w-xl mx-auto">We'd love to hear from you. Send us a message and we'll get back to you as soon as possible.</p>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-10">
+
+        <!-- Info Cards -->
+        <div class="md:col-span-2 space-y-4 anim-1">
+          <div class="info-card glass rounded-2xl p-6 border border-white/8">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
+                <i class='bx bx-map text-gold text-2xl'></i>
+              </div>
+              <div>
+                <p class="font-semibold text-white">Location</p>
+                <p class="text-white/50 text-sm mt-1">Damietta, Egypt</p>
+              </div>
+            </div>
+          </div>
+          <div class="info-card glass rounded-2xl p-6 border border-white/8">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
+                <i class='bx bx-time text-gold text-2xl'></i>
+              </div>
+              <div>
+                <p class="font-semibold text-white">Working Hours</p>
+                <p class="text-white/50 text-sm mt-1">Sat–Thu: 6AM – 11PM</p>
+                <p class="text-white/50 text-sm">Friday: 8AM – 10PM</p>
+              </div>
+            </div>
+          </div>
+          <div class="info-card glass rounded-2xl p-6 border border-white/8">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
+                <i class='bx bx-phone text-gold text-2xl'></i>
+              </div>
+              <div>
+                <p class="font-semibold text-white">Phone</p>
+                <p class="text-white/50 text-sm mt-1">+20 100 000 0000</p>
+              </div>
+            </div>
+          </div>
+          <div class="info-card glass rounded-2xl p-6 border border-white/8">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
+                <i class='bx bx-envelope text-gold text-2xl'></i>
+              </div>
+              <div>
+                <p class="font-semibold text-white">Email</p>
+                <p class="text-white/50 text-sm mt-1">hello@eaglesgym.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="md:col-span-3 anim-2">
+          <div class="glass rounded-3xl p-8">
+            <h2 class="font-display text-3xl text-white mb-6">SEND A <span class="text-gold">MESSAGE</span></h2>
+            <form id="contactForm" novalidate class="space-y-5">
+              <!-- Name + Email row -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-white/40 text-xs uppercase tracking-wider mb-1 block">Your Name</label>
+                  <input id="cName" type="text" placeholder="Full name" required
+                    class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-white/30"/>
+                </div>
+                <div>
+                  <label class="text-white/40 text-xs uppercase tracking-wider mb-1 block">Email Address</label>
+                  <input id="cEmail" type="email" placeholder="your@email.com" required
+                    class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-white/30"/>
+                </div>
+              </div>
+
+              <!-- Subject -->
+              <div>
+                <label class="text-white/40 text-xs uppercase tracking-wider mb-1 block">Subject</label>
+                <select id="cSubject" class="input-field w-full px-4 py-3 rounded-xl text-white appearance-none cursor-pointer">
+                  <option value="" class="bg-zinc-900">Select a topic…</option>
+                  <option value="membership" class="bg-zinc-900">Membership Inquiry</option>
+                  <option value="packages" class="bg-zinc-900">Packages & Pricing</option>
+                  <option value="store" class="bg-zinc-900">Store / Order</option>
+                  <option value="feedback" class="bg-zinc-900">Feedback</option>
+                  <option value="other" class="bg-zinc-900">Other</option>
+                </select>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="text-white/40 text-xs uppercase tracking-wider">Message</label>
+                  <span id="charCount" class="char-count text-white/30 text-xs">0 / 500</span>
+                </div>
+                <textarea id="cMessage" rows="5" placeholder="Write your message here…" maxlength="500" required
+                  class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-white/30"></textarea>
+              </div>
+
+              <!-- Success message -->
+              <div id="successMsg" class="hidden bg-green-500/20 border border-green-500/40 text-green-400 rounded-xl px-4 py-3 text-sm font-medium">
+                ✅ Message sent! We'll get back to you within 24 hours.
+              </div>
+
+              <button type="submit" class="gold-btn w-full text-black font-bold uppercase tracking-widest py-4 rounded-xl text-base flex items-center justify-center gap-2">
+                <i class='bx bx-send text-xl'></i>
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-zinc-950 border-t border-white/10 py-10 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-display text-2xl text-gold tracking-widest">EAGLES GYM</span>
+      <p class="text-white/30 text-sm">© 2024 Eagles Gym. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click',()=>{const m=document.getElementById('mobileMenu');m.classList.toggle('hidden');m.classList.toggle('flex');});
+
+    // Character counter
+    document.getElementById('cMessage').addEventListener('input', function(){
+      const len = this.value.length;
+      const counter = document.getElementById('charCount');
+      counter.textContent = len + ' / 500';
+      counter.className = 'char-count text-xs ' + (len > 450 ? 'text-orange-400' : len > 400 ? 'text-yellow-400' : 'text-white/30');
+    });
+
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name=document.getElementById('cName').value.trim();
+      const email=document.getElementById('cEmail').value.trim();
+      const message=document.getElementById('cMessage').value.trim();
+      if(!name || !/\S+@\S+\.\S+/.test(email) || message.length < 10){
+        alert('Please fill in all fields correctly (message must be at least 10 characters).');
+        return;
+      }
+      document.getElementById('successMsg').classList.remove('hidden');
+      document.getElementById('contactForm').reset();
+      document.getElementById('charCount').textContent = '0 / 500';
+      setTimeout(()=>document.getElementById('successMsg').classList.add('hidden'), 5000);
+    });
+  </script>
+</body>
+</html>

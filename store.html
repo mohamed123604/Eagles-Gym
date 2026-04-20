@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eagles Gym – Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { gold:'#FFD700','gold-dark':'#C9A800' },
+          fontFamily: { display:['Bebas Neue','sans-serif'], body:['Barlow','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <style>
+    .nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#FFD700;transition:width .3s}.nav-link:hover::after{width:100%}
+    .gold-btn{background:linear-gradient(135deg,#FFD700,#C9A800);transition:all .3s;box-shadow:0 4px 20px rgba(255,215,0,.3)}.gold-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,.5)}
+    .product-card{transition:all .4s ease;border:1px solid rgba(255,255,255,0.08)}.product-card:hover{transform:translateY(-6px);border-color:rgba(255,215,0,0.4);box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+    .product-img{transition:transform .5s ease}.product-card:hover .product-img{transform:scale(1.05)}
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;align-items:center;justify-content:center;padding:16px}
+    .modal-overlay.active{display:flex}
+    .input-field{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);transition:all .3s}
+    .input-field:focus{outline:none;border-color:#FFD700;background:rgba(255,215,0,0.06)}
+    .tab-btn{transition:all .3s}.tab-btn.active{color:#FFD700;border-bottom:2px solid #FFD700}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .fade-in{animation:fadeUp .5s ease both}
+    .badge{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,#FFD700,#C9A800);color:black;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 10px;border-radius:999px}
+  </style>
+</head>
+<body class="bg-black font-body text-white">
+
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="home.html" class="font-display text-3xl text-gold tracking-widest">EAGLES</a>
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="home.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Home</a></li>
+        <li><a href="pack.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Packages</a></li>
+        <li><a href="store.html" class="nav-link text-white font-semibold text-sm uppercase tracking-wider text-gold">Store</a></li>
+        <li><a href="bmi.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">BMI</a></li>
+        <li><a href="contact.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Contact</a></li>
+      </ul>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-semibold text-white/80 hover:text-gold transition-colors uppercase tracking-wider">Log In</a>
+        <a href="sign.html" class="gold-btn text-black text-sm font-bold uppercase tracking-wider px-5 py-2 rounded-full">Sign Up</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white text-3xl"><i class='bx bx-menu'></i></button>
+    </div>
+    <div id="mobileMenu" class="hidden flex-col md:hidden bg-black/95 border-t border-white/10 px-6 py-4 gap-4">
+      <a href="home.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Home</a>
+      <a href="pack.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Packages</a>
+      <a href="store.html" class="text-gold font-semibold uppercase tracking-wider">Store</a>
+      <a href="bmi.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">BMI</a>
+      <a href="contact.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="pt-32 pb-12 px-6 text-center">
+    <p class="text-gold font-semibold uppercase tracking-[0.3em] text-sm mb-4">Supplements & Gear</p>
+    <h1 class="font-display text-7xl md:text-8xl text-white mb-4">THE <span class="text-gold">STORE</span></h1>
+    <p class="text-white/50 text-lg max-w-lg mx-auto">Premium supplements sourced for serious athletes.</p>
+  </section>
+
+  <!-- CATEGORY TABS -->
+  <section class="px-6 mb-10">
+    <div class="max-w-7xl mx-auto flex gap-8 border-b border-white/10 pb-0">
+      <button id="tab-all" onclick="filterProducts('all')" class="tab-btn active pb-3 font-semibold uppercase tracking-wider text-sm text-gold border-b-2 border-gold">All</button>
+      <button id="tab-creatine" onclick="filterProducts('creatine')" class="tab-btn pb-3 font-semibold uppercase tracking-wider text-sm text-white/50 hover:text-white transition-colors">Creatine</button>
+      <button id="tab-protein" onclick="filterProducts('protein')" class="tab-btn pb-3 font-semibold uppercase tracking-wider text-sm text-white/50 hover:text-white transition-colors">Protein</button>
+    </div>
+  </section>
+
+  <!-- PRODUCTS GRID -->
+  <section class="px-6 pb-24">
+    <div id="productsGrid" class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Creatine 1 -->
+      <div class="product-card fade-in bg-zinc-900 rounded-3xl overflow-hidden" data-cat="creatine">
+        <div class="relative bg-zinc-800 h-56 flex items-center justify-center overflow-hidden">
+          <img src="/imgs/creatine 1.png" alt="DYMATIZE Creatine" class="product-img h-44 object-contain"/>
+          <span class="badge">Creatine</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-semibold text-white text-lg leading-snug mb-1">DYMATIZE Monohydrate Creatine</h3>
+          <p class="text-white/40 text-sm mb-4">300g • Unflavored • Pure monohydrate</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-3xl text-gold">$80</span>
+            <button onclick="openPayment('DYMATIZE Monohydrate Creatine','$80')" class="gold-btn text-black font-bold uppercase tracking-wider px-6 py-2 rounded-full text-sm">
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creatine 2 -->
+      <div class="product-card fade-in bg-zinc-900 rounded-3xl overflow-hidden" data-cat="creatine">
+        <div class="relative bg-zinc-800 h-56 flex items-center justify-center overflow-hidden">
+          <img src="/imgs/creatine 2.png" alt="Optimum Creatine" class="product-img h-44 object-contain"/>
+          <span class="badge">Creatine</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-semibold text-white text-lg leading-snug mb-1">OPTIMUM NUTRITION Monohydrate Creatine</h3>
+          <p class="text-white/40 text-sm mb-4">634g • Unflavored • Micronized</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-3xl text-gold">$40</span>
+            <button onclick="openPayment('Optimum Nutrition Creatine','$40')" class="gold-btn text-black font-bold uppercase tracking-wider px-6 py-2 rounded-full text-sm">
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creatine 3 -->
+      <div class="product-card fade-in bg-zinc-900 rounded-3xl overflow-hidden" data-cat="creatine">
+        <div class="relative bg-zinc-800 h-56 flex items-center justify-center overflow-hidden">
+          <img src="/imgs/creatine 3.png" alt="Universal Creatine" class="product-img h-44 object-contain"/>
+          <span class="badge">Creatine</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-semibold text-white text-lg leading-snug mb-1">UNIVERSAL Creatine Monohydrate</h3>
+          <p class="text-white/40 text-sm mb-4">200g • Unflavored • Natural</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-3xl text-gold">$60</span>
+            <button onclick="openPayment('Universal Creatine','$60')" class="gold-btn text-black font-bold uppercase tracking-wider px-6 py-2 rounded-full text-sm">
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Protein 1 -->
+      <div class="product-card fade-in bg-zinc-900 rounded-3xl overflow-hidden" data-cat="protein">
+        <div class="relative bg-zinc-800 h-56 flex items-center justify-center overflow-hidden">
+          <img src="/imgs/iso.png" alt="DYMATIZE ISO" class="product-img h-44 object-contain"/>
+          <span class="badge">Protein</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-semibold text-white text-lg leading-snug mb-1">DYMATIZE Isolate Whey Protein</h3>
+          <p class="text-white/40 text-sm mb-4">5 lb • Vanilla • ISO100</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-3xl text-gold">$180</span>
+            <button onclick="openPayment('DYMATIZE ISO Whey','$180')" class="gold-btn text-black font-bold uppercase tracking-wider px-6 py-2 rounded-full text-sm">
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Protein 2 -->
+      <div class="product-card fade-in bg-zinc-900 rounded-3xl overflow-hidden" data-cat="protein">
+        <div class="relative bg-zinc-800 h-56 flex items-center justify-center overflow-hidden">
+          <img src="/imgs/Gold-standard-whey-5-Lb.png" alt="ON Gold Standard" class="product-img h-44 object-contain"/>
+          <span class="badge">Protein</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-semibold text-white text-lg leading-snug mb-1">OPTIMUM NUTRITION Gold Standard Whey</h3>
+          <p class="text-white/40 text-sm mb-4">5 lb • Double Rich Chocolate</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-3xl text-gold">$90</span>
+            <button onclick="openPayment('ON Gold Standard Whey','$90')" class="gold-btn text-black font-bold uppercase tracking-wider px-6 py-2 rounded-full text-sm">
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Protein 3 -->
+      <div class="product-card fade-in bg-zinc-900 rounded-3xl overflow-hidden" data-cat="protein">
+        <div class="relative bg-zinc-800 h-56 flex items-center justify-center overflow-hidden">
+          <img src="/imgs/protien.png" alt="LIMIT-X Whey" class="product-img h-44 object-contain"/>
+          <span class="badge">Protein</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-semibold text-white text-lg leading-snug mb-1">LIMIT-X Whey Protein – Almond Taste</h3>
+          <p class="text-white/40 text-sm mb-4">2 kg • Almond Flavor • Premium Blend</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-3xl text-gold">$70</span>
+            <button onclick="openPayment('LIMIT-X Almond Whey','$70')" class="gold-btn text-black font-bold uppercase tracking-wider px-6 py-2 rounded-full text-sm">
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PAYMENT MODAL -->
+  <div id="paymentModal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="bg-zinc-900 border border-gold/20 rounded-3xl p-8 w-full max-w-lg relative max-h-screen overflow-y-auto">
+      <button onclick="closePayment()" class="absolute top-4 right-4 text-white/40 hover:text-red-400 transition-colors text-3xl leading-none"><i class='bx bx-x'></i></button>
+      <h2 class="font-display text-3xl text-white mb-1">CHECKOUT</h2>
+      <p id="payProductName" class="text-gold text-sm font-semibold uppercase tracking-wider mb-6"></p>
+
+      <form id="paymentForm" novalidate class="space-y-4">
+        <div>
+          <label class="text-white/50 text-xs uppercase tracking-wider mb-1 block">Full Name</label>
+          <input id="payName" type="text" placeholder="Your name" required class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-white/30 focus:outline-none transition-all"/>
+        </div>
+        <div>
+          <label class="text-white/50 text-xs uppercase tracking-wider mb-1 block">Delivery Address</label>
+          <input id="payAddress" type="text" placeholder="Country / Governorate / City" required class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-white/30 focus:outline-none transition-all"/>
+        </div>
+        <div>
+          <label class="text-white/50 text-xs uppercase tracking-wider mb-1 block">Phone Number</label>
+          <input id="payPhone" type="tel" maxlength="15" placeholder="+20 **********" required class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-white/30 focus:outline-none transition-all"/>
+        </div>
+
+        <div class="border-t border-white/10 pt-4">
+          <p class="text-white/50 text-xs uppercase tracking-wider mb-3">Payment Method</p>
+          <div class="flex gap-3 mb-4">
+            <button type="button" onclick="selectPayMethod(this,'visa')" class="pay-method flex-1 border border-white/15 rounded-xl py-3 text-white/60 text-sm font-semibold hover:border-gold hover:text-gold transition-all">💳 Visa</button>
+            <button type="button" onclick="selectPayMethod(this,'paypal')" class="pay-method flex-1 border border-white/15 rounded-xl py-3 text-white/60 text-sm font-semibold hover:border-gold hover:text-gold transition-all">🅿️ PayPal</button>
+            <button type="button" onclick="selectPayMethod(this,'mastercard')" class="pay-method flex-1 border border-white/15 rounded-xl py-3 text-white/60 text-sm font-semibold hover:border-gold hover:text-gold transition-all">🔴 Mastercard</button>
+          </div>
+          <div id="cardFields" class="space-y-3" style="display:none">
+            <input id="cardNum" type="text" maxlength="19" placeholder="Card number" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-white/30 focus:outline-none transition-all"/>
+            <div class="grid grid-cols-3 gap-3">
+              <input id="cardMM" type="text" maxlength="2" placeholder="MM" class="input-field px-4 py-3 rounded-xl text-white placeholder-white/30 focus:outline-none transition-all"/>
+              <input id="cardDD" type="text" maxlength="2" placeholder="DD" class="input-field px-4 py-3 rounded-xl text-white placeholder-white/30 focus:outline-none transition-all"/>
+              <input id="cardYY" type="text" maxlength="4" placeholder="YYYY" class="input-field px-4 py-3 rounded-xl text-white placeholder-white/30 focus:outline-none transition-all"/>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="gold-btn w-full text-black font-bold uppercase tracking-widest py-4 rounded-xl mt-2 text-base">
+          Confirm Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="bg-zinc-950 border-t border-white/10 py-10 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-display text-2xl text-gold tracking-widest">EAGLES GYM</span>
+      <p class="text-white/30 text-sm">© 2024 Eagles Gym. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="contact.html" class="text-white/40 hover:text-gold transition-colors text-sm uppercase tracking-wider">Contact</a>
+        <a href="pack.html" class="text-white/40 hover:text-gold transition-colors text-sm uppercase tracking-wider">Packages</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click',()=>{const m=document.getElementById('mobileMenu');m.classList.toggle('hidden');m.classList.toggle('flex');});
+
+    // Category filter
+    function filterProducts(cat) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active','text-gold','border-b-2','border-gold');
+        b.classList.add('text-white/50');
+      });
+      const active = document.getElementById('tab-'+cat);
+      active.classList.add('active','text-gold','border-b-2','border-gold');
+      active.classList.remove('text-white/50');
+      document.querySelectorAll('[data-cat]').forEach(card => {
+        card.style.display = (cat==='all' || card.dataset.cat===cat) ? 'block' : 'none';
+      });
+    }
+
+    // Payment modal
+    let currentProduct = '';
+    function openPayment(name, price) {
+      currentProduct = name;
+      document.getElementById('payProductName').textContent = name + ' — ' + price;
+      document.getElementById('paymentModal').classList.add('active');
+    }
+    function closePayment() {
+      document.getElementById('paymentModal').classList.remove('active');
+      document.getElementById('paymentForm').reset();
+      document.getElementById('cardFields').style.display = 'none';
+      document.querySelectorAll('.pay-method').forEach(b => {
+        b.classList.remove('border-gold','text-gold');
+        b.classList.add('border-white/15','text-white/60');
+      });
+    }
+    function closeModalOutside(e) {
+      if(e.target===document.getElementById('paymentModal')) closePayment();
+    }
+
+    // Payment method selection
+    function selectPayMethod(btn, method) {
+      document.querySelectorAll('.pay-method').forEach(b => {
+        b.classList.remove('border-gold','text-gold');
+        b.classList.add('border-white/15','text-white/60');
+      });
+      btn.classList.add('border-gold','text-gold');
+      btn.classList.remove('border-white/15','text-white/60');
+      document.getElementById('cardFields').style.display = (method==='visa'||method==='mastercard') ? 'block' : 'none';
+    }
+
+    // Card number auto-format
+    document.getElementById('cardNum').addEventListener('input', function(){
+      let v = this.value.replace(/\D/g,'').substring(0,16);
+      this.value = v.replace(/(.{4})/g,'$1 ').trim();
+    });
+
+    // Form submit
+    document.getElementById('paymentForm').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name=document.getElementById('payName').value.trim();
+      const addr=document.getElementById('payAddress').value.trim();
+      const phone=document.getElementById('payPhone').value.trim();
+      if(!name||!addr||!phone){alert('Please fill in all delivery details.');return;}
+      closePayment();
+      const toast=document.createElement('div');
+      toast.className='fixed bottom-6 right-6 bg-gold text-black font-bold px-6 py-4 rounded-xl shadow-xl z-50 text-sm uppercase tracking-wider';
+      toast.textContent='✅ Order placed! We\'ll contact you soon.';
+      document.body.appendChild(toast);
+      setTimeout(()=>toast.remove(),4500);
+    });
+  </script>
+</body>
+</html>

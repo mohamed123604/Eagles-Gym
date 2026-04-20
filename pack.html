@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eagles Gym – Packages</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { gold:'#FFD700','gold-dark':'#C9A800','gold-light':'#FFE44D' },
+          fontFamily: { display:['Bebas Neue','sans-serif'], body:['Barlow','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <style>
+    .nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#FFD700;transition:width .3s}.nav-link:hover::after{width:100%}
+    .gold-btn{background:linear-gradient(135deg,#FFD700,#C9A800);transition:all .3s;box-shadow:0 4px 20px rgba(255,215,0,.3)}.gold-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,.5)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    .anim-1{animation:fadeUp .7s ease both}.anim-2{animation:fadeUp .7s .15s ease both}.anim-3{animation:fadeUp .7s .3s ease both}
+    .pack-card{transition:all .4s ease;border:1px solid rgba(255,255,255,0.1)}
+    .pack-card:hover{transform:translateY(-10px);border-color:rgba(255,215,0,0.5);box-shadow:0 20px 60px rgba(255,215,0,0.15)}
+    .pack-card.featured{border-color:#FFD700;box-shadow:0 0 40px rgba(255,215,0,0.2)}
+    .check-item::before{content:'✓';color:#FFD700;font-weight:bold;margin-right:10px}
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100;align-items:center;justify-content:center}
+    .modal-overlay.active{display:flex}
+  </style>
+</head>
+<body class="bg-black font-body text-white">
+
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="home.html" class="font-display text-3xl text-gold tracking-widest">EAGLES</a>
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="home.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Home</a></li>
+        <li><a href="pack.html" class="nav-link text-white font-semibold text-sm uppercase tracking-wider text-gold">Packages</a></li>
+        <li><a href="store.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Store</a></li>
+        <li><a href="bmi.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">BMI</a></li>
+        <li><a href="contact.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Contact</a></li>
+      </ul>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-semibold text-white/80 hover:text-gold transition-colors uppercase tracking-wider">Log In</a>
+        <a href="sign.html" class="gold-btn text-black text-sm font-bold uppercase tracking-wider px-5 py-2 rounded-full">Sign Up</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white text-3xl"><i class='bx bx-menu'></i></button>
+    </div>
+    <div id="mobileMenu" class="hidden flex-col md:hidden bg-black/95 border-t border-white/10 px-6 py-4 gap-4">
+      <a href="home.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Home</a>
+      <a href="pack.html" class="text-gold font-semibold uppercase tracking-wider">Packages</a>
+      <a href="store.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Store</a>
+      <a href="bmi.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">BMI</a>
+      <a href="contact.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="pt-32 pb-16 px-6 text-center">
+    <p class="text-gold font-semibold uppercase tracking-[0.3em] text-sm mb-4">Choose Your Path</p>
+    <h1 class="font-display text-7xl md:text-8xl text-white mb-6">OUR <span class="text-gold">PACKAGES</span></h1>
+    <p class="text-white/60 text-lg max-w-xl mx-auto">Find the plan that fits your goals. No hidden fees. Cancel anytime.</p>
+  </section>
+
+  <!-- PACKAGES GRID -->
+  <section class="pb-24 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 items-start">
+
+      <!-- Standard -->
+      <div class="pack-card anim-1 bg-zinc-900 rounded-3xl p-8 flex flex-col">
+        <div class="mb-6">
+          <span class="text-white/40 uppercase tracking-widest text-xs font-semibold">Starter</span>
+          <h2 class="font-display text-4xl text-white mt-1">STANDARD</h2>
+        </div>
+        <div class="flex items-end gap-1 mb-6">
+          <span class="font-display text-6xl text-gold">$20</span>
+          <span class="text-white/40 mb-2 text-lg">/day</span>
+        </div>
+        <ul class="space-y-3 mb-8 flex-1">
+          <li class="check-item text-white/70">One day gym access</li>
+          <li class="check-item text-white/70">Coach supervision</li>
+          <li class="check-item text-white/70">Free locker use</li>
+          <li class="check-item text-white/70">Cardio zone access</li>
+        </ul>
+        <button onclick="openModal('Standard', '$20/day')" class="w-full border-2 border-white/20 text-white font-bold uppercase tracking-widest py-4 rounded-xl hover:border-gold hover:text-gold transition-all duration-300">
+          Subscribe Now
+        </button>
+      </div>
+
+      <!-- Medium – Featured -->
+      <div class="pack-card featured anim-2 bg-zinc-900 rounded-3xl p-8 flex flex-col relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 bg-gold text-black text-xs font-bold uppercase tracking-widest text-center py-2">
+          Most Popular
+        </div>
+        <div class="mt-6 mb-6">
+          <span class="text-gold uppercase tracking-widest text-xs font-semibold">Best Value</span>
+          <h2 class="font-display text-4xl text-white mt-1">MEDIUM</h2>
+        </div>
+        <div class="flex items-end gap-1 mb-6">
+          <span class="font-display text-6xl text-gold">$40</span>
+          <span class="text-white/40 mb-2 text-lg">/month</span>
+        </div>
+        <ul class="space-y-3 mb-8 flex-1">
+          <li class="check-item text-white/70">Daily coach follow-up</li>
+          <li class="check-item text-white/70">Detailed workout plan</li>
+          <li class="check-item text-white/70">Nutrition recipe book</li>
+          <li class="check-item text-white/70">Free Eagles gym shirt</li>
+          <li class="check-item text-white/70">Full equipment access</li>
+          <li class="check-item text-white/70">Group classes included</li>
+        </ul>
+        <button onclick="openModal('Medium', '$40/month')" class="gold-btn w-full text-black font-bold uppercase tracking-widest py-4 rounded-xl">
+          Subscribe Now
+        </button>
+      </div>
+
+      <!-- Premium -->
+      <div class="pack-card anim-3 bg-zinc-900 rounded-3xl p-8 flex flex-col">
+        <div class="mb-6">
+          <span class="text-white/40 uppercase tracking-widest text-xs font-semibold">Elite</span>
+          <h2 class="font-display text-4xl text-white mt-1">PREMIUM</h2>
+        </div>
+        <div class="flex items-end gap-1 mb-6">
+          <span class="font-display text-6xl text-gold">$60</span>
+          <span class="text-white/40 mb-2 text-lg">/month</span>
+        </div>
+        <ul class="space-y-3 mb-8 flex-1">
+          <li class="check-item text-white/70">Everything in Medium</li>
+          <li class="check-item text-white/70">+15 bonus days free</li>
+          <li class="check-item text-white/70">$5 cash back reward</li>
+          <li class="check-item text-white/70">Priority coach access</li>
+          <li class="check-item text-white/70">Body assessment monthly</li>
+          <li class="check-item text-white/70">VIP locker room</li>
+        </ul>
+        <button onclick="openModal('Premium', '$60/month')" class="w-full border-2 border-gold/40 text-gold font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-gold hover:text-black transition-all duration-300">
+          Subscribe Now
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE MODAL -->
+  <div id="subscribeModal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="bg-zinc-900 border border-gold/30 rounded-3xl p-8 w-full max-w-md mx-4 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-white/40 hover:text-red-400 transition-colors text-2xl"><i class='bx bx-x'></i></button>
+      <h2 class="font-display text-3xl text-white mb-1">SUBSCRIBE</h2>
+      <p id="modalPlan" class="text-gold font-semibold mb-6 uppercase tracking-wider text-sm"></p>
+      <form id="subscribeForm" novalidate class="space-y-4">
+        <input id="subName" type="text" placeholder="Full name" required class="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-gold transition-colors"/>
+        <input id="subEmail" type="email" placeholder="Email address" required class="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-gold transition-colors"/>
+        <input id="subPhone" type="tel" placeholder="Phone number" required class="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-gold transition-colors"/>
+        <button type="submit" class="gold-btn w-full text-black font-bold uppercase tracking-widest py-4 rounded-xl mt-2">Confirm Subscription</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="bg-zinc-950 border-t border-white/10 py-10 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-display text-2xl text-gold tracking-widest">EAGLES GYM</span>
+      <p class="text-white/30 text-sm">© 2024 Eagles Gym. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="contact.html" class="text-white/40 hover:text-gold transition-colors text-sm uppercase tracking-wider">Contact</a>
+        <a href="store.html" class="text-white/40 hover:text-gold transition-colors text-sm uppercase tracking-wider">Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click',()=>{const m=document.getElementById('mobileMenu');m.classList.toggle('hidden');m.classList.toggle('flex');});
+    function openModal(plan, price) {
+      document.getElementById('modalPlan').textContent = plan + ' Package — ' + price;
+      document.getElementById('subscribeModal').classList.add('active');
+    }
+    function closeModal() {
+      document.getElementById('subscribeModal').classList.remove('active');
+    }
+    function closeModalOutside(e) {
+      if(e.target === document.getElementById('subscribeModal')) closeModal();
+    }
+    document.getElementById('subscribeForm').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name=document.getElementById('subName').value.trim();
+      const email=document.getElementById('subEmail').value.trim();
+      const phone=document.getElementById('subPhone').value.trim();
+      if(!name||!email||!phone){ alert('Please fill all fields.'); return; }
+      closeModal();
+      // Success toast
+      const toast=document.createElement('div');
+      toast.className='fixed bottom-6 right-6 bg-gold text-black font-bold px-6 py-4 rounded-xl shadow-xl z-50 text-sm uppercase tracking-wider';
+      toast.textContent='🎉 Subscribed! Welcome to Eagles.';
+      document.body.appendChild(toast);
+      setTimeout(()=>toast.remove(), 4000);
+    });
+  </script>
+</body>
+</html>

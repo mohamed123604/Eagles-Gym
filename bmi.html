@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eagles Gym – BMI Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { gold:'#FFD700','gold-dark':'#C9A800' },
+          fontFamily: { display:['Bebas Neue','sans-serif'], body:['Barlow','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <style>
+    .nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#FFD700;transition:width .3s}.nav-link:hover::after{width:100%}
+    .gold-btn{background:linear-gradient(135deg,#FFD700,#C9A800);transition:all .3s;box-shadow:0 4px 20px rgba(255,215,0,.3)}.gold-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,.5)}
+    .glass{background:rgba(255,255,255,0.04);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1)}
+    .input-field{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);transition:all .3s}
+    .input-field:focus{outline:none;border-color:#FFD700;box-shadow:0 0 0 3px rgba(255,215,0,0.1)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes scaleIn{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+    .anim-1{animation:fadeUp .6s ease both}.anim-2{animation:fadeUp .6s .15s ease both}
+    .result-anim{animation:scaleIn .5s cubic-bezier(.34,1.56,.64,1) both}
+    .bmi-bar{height:12px;border-radius:6px;background:linear-gradient(to right,#3b82f6,#22c55e,#eab308,#f97316,#ef4444);position:relative}
+    .bmi-needle{position:absolute;top:-4px;width:4px;height:20px;background:white;border-radius:2px;transform:translateX(-50%);transition:left 1s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 8px rgba(255,255,255,0.8)}
+    .unit-btn{transition:all .3s;border:1px solid rgba(255,255,255,0.1)}.unit-btn.active{background:#FFD700;color:black;border-color:#FFD700}
+    .category-row{transition:all .3s}.category-row.highlight{background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.5)}
+  </style>
+</head>
+<body class="bg-black font-body text-white min-h-screen">
+
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="home.html" class="font-display text-3xl text-gold tracking-widest">EAGLES</a>
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="home.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Home</a></li>
+        <li><a href="pack.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Packages</a></li>
+        <li><a href="store.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Store</a></li>
+        <li><a href="bmi.html" class="nav-link text-white font-semibold text-sm uppercase tracking-wider text-gold">BMI</a></li>
+        <li><a href="contact.html" class="nav-link text-white/70 font-semibold text-sm uppercase tracking-wider hover:text-gold transition-colors">Contact</a></li>
+      </ul>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-semibold text-white/80 hover:text-gold transition-colors uppercase tracking-wider">Log In</a>
+        <a href="sign.html" class="gold-btn text-black text-sm font-bold uppercase tracking-wider px-5 py-2 rounded-full">Sign Up</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white text-3xl"><i class='bx bx-menu'></i></button>
+    </div>
+    <div id="mobileMenu" class="hidden flex-col md:hidden bg-black/95 border-t border-white/10 px-6 py-4 gap-4">
+      <a href="home.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Home</a>
+      <a href="pack.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Packages</a>
+      <a href="store.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Store</a>
+      <a href="bmi.html" class="text-gold font-semibold uppercase tracking-wider">BMI</a>
+      <a href="contact.html" class="text-white/70 font-semibold uppercase tracking-wider hover:text-gold">Contact</a>
+    </div>
+  </nav>
+
+  <main class="pt-28 pb-20 px-6">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Header -->
+      <div class="text-center mb-12 anim-1">
+        <p class="text-gold font-semibold uppercase tracking-[0.3em] text-sm mb-4">Health Tool</p>
+        <h1 class="font-display text-7xl md:text-8xl text-white">BMI <span class="text-gold">CALCULATOR</span></h1>
+        <p class="text-white/50 text-lg mt-4 max-w-lg mx-auto">Know your Body Mass Index. Understand your fitness baseline.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 items-start">
+
+        <!-- Calculator Card -->
+        <div class="glass rounded-3xl p-8 anim-1">
+          <!-- Unit toggle -->
+          <div class="flex gap-2 mb-8 bg-white/5 rounded-xl p-1">
+            <button id="unitMetric" onclick="setUnit('metric')" class="unit-btn active flex-1 py-2 rounded-lg font-semibold text-sm uppercase tracking-wider">Metric (kg/m)</button>
+            <button id="unitImperial" onclick="setUnit('imperial')" class="unit-btn flex-1 py-2 rounded-lg font-semibold text-sm uppercase tracking-wider text-white/50">Imperial (lb/ft)</button>
+          </div>
+
+          <!-- Height -->
+          <div class="mb-6">
+            <label class="text-white/50 text-xs uppercase tracking-wider mb-2 block">Height <span id="heightUnit" class="text-gold">(metres)</span></label>
+            <div class="relative">
+              <i class='bx bx-ruler absolute left-4 top-1/2 -translate-y-1/2 text-white/30 text-xl'></i>
+              <input id="heightInput" type="number" placeholder="e.g. 1.75" step="0.01" min="0"
+                class="input-field w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-white/30 text-lg font-medium"/>
+            </div>
+          </div>
+
+          <!-- Weight -->
+          <div class="mb-8">
+            <label class="text-white/50 text-xs uppercase tracking-wider mb-2 block">Weight <span id="weightUnit" class="text-gold">(kilograms)</span></label>
+            <div class="relative">
+              <i class='bx bx-body absolute left-4 top-1/2 -translate-y-1/2 text-white/30 text-xl'></i>
+              <input id="weightInput" type="number" placeholder="e.g. 75" step="0.1" min="0"
+                class="input-field w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-white/30 text-lg font-medium"/>
+            </div>
+          </div>
+
+          <button onclick="computeBMI()" class="gold-btn w-full text-black font-bold uppercase tracking-widest py-4 rounded-xl text-base">
+            Calculate BMI
+          </button>
+
+          <!-- Error -->
+          <p id="bmiError" class="text-red-400 text-sm text-center mt-4 hidden">Please enter valid height and weight values.</p>
+
+          <!-- Result -->
+          <div id="resultSection" class="mt-8 hidden">
+            <div class="text-center mb-6">
+              <p class="text-white/50 text-sm uppercase tracking-wider mb-2">Your BMI</p>
+              <p id="bmiValue" class="result-anim font-display text-8xl text-gold"></p>
+              <p id="bmiCategory" class="font-bold text-xl mt-2 uppercase tracking-wider"></p>
+              <p id="bmiAdvice" class="text-white/50 text-sm mt-1"></p>
+            </div>
+            <!-- BMI Bar -->
+            <div class="bmi-bar mt-4 mb-2">
+              <div id="bmiNeedle" class="bmi-needle" style="left:0%"></div>
+            </div>
+            <div class="flex justify-between text-xs text-white/30 mt-1">
+              <span>16</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories Table -->
+        <div class="anim-2">
+          <h2 class="font-display text-4xl text-white mb-6">BMI <span class="text-gold">CATEGORIES</span></h2>
+          <div class="space-y-3">
+            <div id="cat-underweight" class="category-row glass rounded-2xl px-6 py-4 flex items-center justify-between border border-white/5">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-blue-400 flex-shrink-0"></div>
+                <span class="font-semibold text-white">Underweight</span>
+              </div>
+              <span class="text-white/50 text-sm font-medium">Below 18.5</span>
+            </div>
+            <div id="cat-normal" class="category-row glass rounded-2xl px-6 py-4 flex items-center justify-between border border-white/5">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-green-400 flex-shrink-0"></div>
+                <span class="font-semibold text-white">Normal Weight</span>
+              </div>
+              <span class="text-white/50 text-sm font-medium">18.5 – 24.9</span>
+            </div>
+            <div id="cat-overweight" class="category-row glass rounded-2xl px-6 py-4 flex items-center justify-between border border-white/5">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-yellow-400 flex-shrink-0"></div>
+                <span class="font-semibold text-white">Overweight</span>
+              </div>
+              <span class="text-white/50 text-sm font-medium">25.0 – 29.9</span>
+            </div>
+            <div id="cat-obese" class="category-row glass rounded-2xl px-6 py-4 flex items-center justify-between border border-white/5">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-orange-400 flex-shrink-0"></div>
+                <span class="font-semibold text-white">Obese (Class I)</span>
+              </div>
+              <span class="text-white/50 text-sm font-medium">30.0 – 34.9</span>
+            </div>
+            <div id="cat-obese2" class="category-row glass rounded-2xl px-6 py-4 flex items-center justify-between border border-white/5">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-red-400 flex-shrink-0"></div>
+                <span class="font-semibold text-white">Obese (Class II+)</span>
+              </div>
+              <span class="text-white/50 text-sm font-medium">35.0 and above</span>
+            </div>
+          </div>
+
+          <!-- Tip box -->
+          <div class="glass rounded-2xl p-6 mt-6 border border-gold/20">
+            <p class="text-gold font-semibold text-sm uppercase tracking-wider mb-2">💡 Eagles Tip</p>
+            <p class="text-white/60 text-sm leading-relaxed">BMI is a general screening tool. For a personalized fitness assessment, speak to one of our expert coaches — included in all Eagles packages.</p>
+            <a href="pack.html" class="inline-block mt-3 text-gold text-sm font-semibold hover:underline">View Packages →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-zinc-950 border-t border-white/10 py-10 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-display text-2xl text-gold tracking-widest">EAGLES GYM</span>
+      <p class="text-white/30 text-sm">© 2024 Eagles Gym. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click',()=>{const m=document.getElementById('mobileMenu');m.classList.toggle('hidden');m.classList.toggle('flex');});
+
+    let unit = 'metric';
+    function setUnit(u) {
+      unit = u;
+      document.getElementById('unitMetric').classList.toggle('active', u==='metric');
+      document.getElementById('unitImperial').classList.toggle('active', u==='imperial');
+      document.getElementById('unitMetric').classList.toggle('text-white/50', u!=='metric');
+      document.getElementById('unitImperial').classList.toggle('text-white/50', u!=='imperial');
+      document.getElementById('heightUnit').textContent = u==='metric'? '(metres)' : '(feet)';
+      document.getElementById('weightUnit').textContent = u==='metric'? '(kilograms)' : '(pounds)';
+      document.getElementById('heightInput').placeholder = u==='metric'? 'e.g. 1.75' : 'e.g. 5.9';
+      document.getElementById('weightInput').placeholder = u==='metric'? 'e.g. 75' : 'e.g. 165';
+      document.getElementById('resultSection').classList.add('hidden');
+    }
+
+    function computeBMI() {
+      let h = parseFloat(document.getElementById('heightInput').value);
+      let w = parseFloat(document.getElementById('weightInput').value);
+      const err = document.getElementById('bmiError');
+
+      if(unit === 'imperial') {
+        h = h * 0.3048; // feet to metres
+        w = w * 0.453592; // lb to kg
+      }
+
+      if(!h || !w || h<=0 || w<=0) { err.classList.remove('hidden'); return; }
+      err.classList.add('hidden');
+
+      const bmi = Math.round((w / Math.pow(h, 2)) * 10) / 10;
+      let category = '', advice = '', color = '', catId = '';
+
+      if(bmi < 18.5)      { category='Underweight'; advice='Consider a nutrition plan with our coaches.'; color='text-blue-400'; catId='cat-underweight'; }
+      else if(bmi < 25)   { category='Normal Weight'; advice='Great! Keep up your healthy lifestyle.'; color='text-green-400'; catId='cat-normal'; }
+      else if(bmi < 30)   { category='Overweight'; advice='A structured workout plan can help you reach your goal.'; color='text-yellow-400'; catId='cat-overweight'; }
+      else if(bmi < 35)   { category='Obese (Class I)'; advice='Speak to our coaches for a personalised programme.'; color='text-orange-400'; catId='cat-obese'; }
+      else                { category='Obese (Class II+)'; advice='We recommend a medically guided fitness plan.'; color='text-red-400'; catId='cat-obese2'; }
+
+      // Show result
+      const rs = document.getElementById('resultSection');
+      rs.classList.remove('hidden');
+      const bmiVal = document.getElementById('bmiValue');
+      bmiVal.textContent = bmi;
+      bmiVal.className = 'result-anim font-display text-8xl ' + color;
+      document.getElementById('bmiCategory').textContent = category;
+      document.getElementById('bmiCategory').className = 'font-bold text-xl mt-2 uppercase tracking-wider ' + color;
+      document.getElementById('bmiAdvice').textContent = advice;
+
+      // Needle position (16–40 range)
+      const pct = Math.min(Math.max((bmi - 16) / (40 - 16) * 100, 2), 98);
+      setTimeout(() => { document.getElementById('bmiNeedle').style.left = pct + '%'; }, 100);
+
+      // Highlight category row
+      document.querySelectorAll('.category-row').forEach(r => r.classList.remove('highlight'));
+      document.getElementById(catId).classList.add('highlight');
+
+      // Re-trigger animation
+      bmiVal.style.animation = 'none';
+      bmiVal.offsetHeight; // reflow
+      bmiVal.style.animation = '';
+    }
+
+    // Allow Enter key to compute
+    ['heightInput','weightInput'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => { if(e.key==='Enter') computeBMI(); });
+    });
+  </script>
+</body>
+</html>
